@@ -4,11 +4,22 @@ namespace AdventureGame;
 
 public class Player
 {
+	public string? ReturnDirection { get; private set; }
 	public Room CurrentRoom { get; private set; }
 	private readonly List<Item> _inventory = new List<Item>();
 
 	public IReadOnlyList<Item> Inventory => _inventory.AsReadOnly();
-
+	public static string GetReciprocalDirection(string direction)
+	{
+		return direction switch
+		{
+			NORTH => SOUTH,
+			SOUTH => NORTH,
+			EAST => WEST,
+			WEST => EAST,
+			_ => throw new ArgumentException("Invalid direction")
+		};
+	}
 
 	public Player(Room startingRoom)
 	{
@@ -68,6 +79,7 @@ public class Player
 			return false;
 		}
 
+		ReturnDirection = GetReciprocalDirection(direction);
 		CurrentRoom = destination;
 		message = $"You move {direction} to {CurrentRoom.Name}.";
 		return true;
