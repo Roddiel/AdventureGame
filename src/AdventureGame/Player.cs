@@ -4,6 +4,12 @@ namespace AdventureGame;
 
 public class Player
 {
+	public Item? FindItem(string itemName)
+	{
+		return _inventory.Find(item =>
+			string.Equals(item.Name, itemName, StringComparison.OrdinalIgnoreCase));
+	}
+
 	public string? ReturnDirection { get; private set; }
 	public Room CurrentRoom { get; private set; }
 	private readonly List<Item> _inventory = new List<Item>();
