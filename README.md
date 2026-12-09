@@ -123,7 +123,7 @@ QUIT
 This project was developed incrementally by following lessons 1–10 of the Adventure Game capstone. New features were added in small steps while maintaining passing unit tests to ensure software quality and prevent regressions.
 
 ## Author
-Roddiel M. De Jesus
-Interamerican Univeristy of Puerto Rico, Bayamon
-COMP2400 OBJECT ORIENTED PROGRAMMING
-Prof. Henry F. Bruckman Vargas
+- Roddiel M. De Jesus,
+- Interamerican Univeristy of Puerto Rico, Bayamon
+- COMP2400 OBJECT ORIENTED PROGRAMMING
+- Prof. Henry F. Bruckman Vargas
