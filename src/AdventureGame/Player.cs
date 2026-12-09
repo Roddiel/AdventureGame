@@ -9,6 +9,20 @@ public class Player
 		return _inventory.Find(item =>
 			string.Equals(item.Name, itemName, StringComparison.OrdinalIgnoreCase));
 	}
+
+	public bool Carries(Item item)
+	{
+		foreach (Item carried in _inventory)
+		{
+			if (ReferenceEquals(carried, item))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	public PlayerHealth Health { get; private set; } = PlayerHealth.Healthy;
 	public bool IsDefeated => Health == PlayerHealth.Defeated;
 	public string? ReturnDirection { get; private set; }
@@ -133,6 +147,30 @@ public class Player
 			? PlayerHealth.Wounded
 			: PlayerHealth.Defeated;
 		return Health;
+	}
+
+	public bool TryRecoverWithPotion(Potion potion, out string message)
+	{
+		ArgumentNullException.ThrowIfNull(potion);
+
+
+		int index = _inventory.FindIndex(item => ReferenceEquals(item, potion));
+		if (index < 0)
+		{
+			message = $"You must carry the {potion.Name} to use it.";
+			return false;
+		}
+
+		if (Health != PlayerHealth.Wounded)
+		{
+			message = "You are already Healthy. The Potion is not needed.";
+			return false;
+		}
+
+		_inventory.RemoveAt(index);
+		Health = PlayerHealth.Healthy;
+		message = "You drink the Potion and recover. You are Healthy.";
+		return true;
 	}
 
 }

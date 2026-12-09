@@ -263,4 +263,9 @@ public class Room
 		return null;
 	}
 
+	public bool RemoveGoblin(Goblin goblin)
+	{
+		return _goblins.Remove(goblin);
+	}
+
 }
