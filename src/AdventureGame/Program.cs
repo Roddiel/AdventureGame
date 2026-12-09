@@ -23,6 +23,7 @@ public class Program
 		Room archive = new Room("Archive", "An archive whose shelves hold dust-covered chronicles.", false);
 		Room gallery = new Room("Gallery", "A lit gallery.");
 		Room storage = new Room("Storage", "A lit storeroom.");
+		Room innerHall = new Room("Inner Hall", "A quiet hall behind the workshop.");
 		Room workshop = new Room("Workshop", "A lit workshop.");
 		Lever lever = new Lever("Lever", storage, workshop, NORTH);
 		storage.PlaceLever(lever);
@@ -30,6 +31,10 @@ public class Program
 		gallery.Connect(NORTH, archive);
 		gallery.Connect(EAST, storage);
 		entrance.Connect(EAST, gallery);
+		workshop.Connect(EAST, innerHall);
+
+		Goblin goblin = new Goblin("Goblin", EAST);
+		workshop.PlaceGoblin(goblin);
 
 		Room? northFromStorage = storage.GetNeighbor(NORTH);
 		Room? southFromWorkshop = workshop.GetNeighbor(SOUTH);
@@ -63,7 +68,7 @@ public class Program
 };
 
 
-		Console.WriteLine("Adventure Game — Levers and Passages");
+		Console.WriteLine("Adventure Game — The Goblin Encounter");
 		Console.WriteLine($"Commands: {GO} <direction>, {LOOK}, {TAKE} <item name>, " +
 			$"{DROP} <item name>, {USE} <item name>, {OPEN} <object name>, " +
 			$"{INTERACT} <object name>, {INVENTORY}, {QUIT}.");
@@ -116,6 +121,7 @@ public class Program
 				continue;
 			}
 
+			bool interrupted = false;
 			if (!HasLight(player))
 			{
 				bool safeRetreat = verb == GO && target == player.ReturnDirection;
@@ -125,12 +131,21 @@ public class Program
 				{
 					Console.WriteLine(selected.DescribeInterruptedAttempt());
 					Console.WriteLine("A Grue devours you. You have been defeated.");
-					break;
+					player.Defeat();
+					interrupted = true;
 				}
 			}
 
+			if (!interrupted)
+			{
+				selected.Execute(player, target);
+			}
 
-			selected.Execute(player, target);
+			if (player.IsDefeated)
+			{
+				break;
+			}
+
 		}
 
 	}
@@ -191,6 +206,11 @@ public class Program
 		{
 			string state = lever.IsActivated ? "activated" : "inactive";
 			Console.WriteLine($"  Mechanism: {lever.Name} ({state})");
+		}
+
+		foreach (Goblin goblin in room.Goblins)
+		{
+			Console.WriteLine($"  Creature: {goblin.Name}");
 		}
 
 		foreach (string direction in new[] { NORTH, SOUTH, EAST, WEST })
