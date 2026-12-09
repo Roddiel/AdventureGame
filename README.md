@@ -77,7 +77,7 @@ AdventureGame/
 ## Clone Repository
 
 ```bash
-git clone https://github.com/Roddiel/AdventureGame
+git clone https://github.com/Roddiel/AdventureGame.git
 cd AdventureGame
 ```
 
